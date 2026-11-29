@@ -79,7 +79,7 @@ export function PortfolioActionsProvider({ children }: { children: React.ReactNo
         }
         case 'set_theme': {
           const nextTheme = call.args.theme as ColorTheme;
-          if (['indigo', 'emerald', 'amber', 'rose'].includes(nextTheme)) {
+          if (['indigo', 'emerald', 'amber', 'cyan'].includes(nextTheme)) {
             setTheme(nextTheme);
             return `Theme set to ${nextTheme}`;
           }

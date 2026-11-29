@@ -40,7 +40,7 @@
                 ? 'light'
                 : 'dark';
           var savedTheme = localStorage.getItem('portfolio-theme');
-          var validThemes = ['indigo', 'emerald', 'amber', 'rose'];
+          var validThemes = ['indigo', 'emerald', 'amber', 'cyan'];
           var theme = validThemes.indexOf(savedTheme) !== -1 ? savedTheme : 'indigo';
           document.documentElement.setAttribute('data-mode', mode);
           document.documentElement.setAttribute('data-theme', theme);

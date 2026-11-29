@@ -16,10 +16,10 @@ export function runLocalGroundedAssistant(query: string): AssistantResponse {
   const replies: string[] = [];
 
   // Theme switching
-  for (const theme of ['indigo', 'emerald', 'amber', 'rose'] as const) {
-    if (q.includes(theme)) {
+  for (const theme of ['indigo', 'emerald', 'amber', 'cyan'] as const) {
+    if (q.includes(theme) || (theme === 'amber' && q.includes('yellow'))) {
       toolCalls.push({ name: 'set_theme', args: { theme } });
-      replies.push(`Switched the live colour theme to ${theme}.`);
+      replies.push(`Switched the live colour theme to ${theme === 'amber' ? 'Yellow' : theme}.`);
     }
   }
 

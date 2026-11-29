@@ -126,7 +126,7 @@ export function ThemeFloatingControl() {
           className="flex h-9 items-center gap-1.5 rounded-full bg-surface-elevated px-3 text-xs font-semibold text-text transition hover:bg-accent-soft"
         >
           <Palette className="h-3.5 w-3.5 text-accent" aria-hidden="true" />
-          <span className="capitalize">{theme}</span>
+          <span>{THEME_OPTIONS.find((opt) => opt.id === theme)?.label ?? theme}</span>
         </button>
       </div>
     </div>

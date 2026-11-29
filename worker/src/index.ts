@@ -68,7 +68,7 @@ const TOOL_DECLARATIONS = [
       properties: {
         theme: {
           type: 'string',
-          enum: ['indigo', 'emerald', 'amber', 'rose'],
+          enum: ['indigo', 'emerald', 'amber', 'cyan'],
         },
       },
       required: ['theme'],

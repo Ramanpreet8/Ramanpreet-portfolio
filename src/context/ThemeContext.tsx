@@ -9,10 +9,10 @@ export interface ThemeOption {
 }
 
 export const THEME_OPTIONS: ThemeOption[] = [
-  { id: 'indigo', label: 'Indigo', swatchDark: '#818cf8', swatchLight: '#4f46e5' },
+  { id: 'indigo', label: 'Indigo', swatchDark: '#818cf8', swatchLight: '#4338ca' },
   { id: 'emerald', label: 'Emerald', swatchDark: '#34d399', swatchLight: '#047857' },
-  { id: 'amber', label: 'Amber', swatchDark: '#fbbf24', swatchLight: '#b45309' },
-  { id: 'rose', label: 'Rose', swatchDark: '#fb7185', swatchLight: '#be123c' },
+  { id: 'amber', label: 'Yellow', swatchDark: '#facc15', swatchLight: '#a16207' },
+  { id: 'cyan', label: 'Cyan', swatchDark: '#38bdf8', swatchLight: '#0369a1' },
 ];
 
 interface ThemeContextValue {

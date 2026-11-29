@@ -1,5 +1,5 @@
 export type ThemeMode = 'light' | 'dark';
-export type ColorTheme = 'indigo' | 'emerald' | 'amber' | 'rose';
+export type ColorTheme = 'indigo' | 'emerald' | 'amber' | 'cyan';
 
 export interface WhatIBringItem {
   badge: string;
