@@ -46,7 +46,7 @@ export function AboutSection() {
                   }}
                   className="aspect-[4/4.3] w-full object-cover object-top"
                 />
-                <div className="absolute bottom-3 left-3 inline-flex items-center gap-2 rounded-full border border-border bg-bg/85 px-3 py-1 text-xs font-medium text-text backdrop-blur">
+                <div className="absolute bottom-3 left-3 inline-flex items-center gap-2 rounded-full border border-border bg-surface px-3 py-1 text-xs font-medium text-text shadow-sm">
                   <span className="h-2 w-2 rounded-full bg-accent" aria-hidden="true" />
                   <span>{about.photo.location}</span>
                 </div>

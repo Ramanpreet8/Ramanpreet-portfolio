@@ -103,7 +103,7 @@ export function ThemeFloatingControl() {
         </div>
       )}
 
-      <div className="flex items-center gap-1.5 rounded-full border border-border bg-surface/95 p-1.5 shadow-lg backdrop-blur">
+      <div className="flex items-center gap-1.5 rounded-full border border-border bg-surface p-1.5 shadow-lg">
         <button
           type="button"
           onClick={toggleMode}
