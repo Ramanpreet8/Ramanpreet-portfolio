@@ -1,5 +1,4 @@
 import { useEffect, useId, useState } from 'react';
-import mermaid from 'mermaid';
 import { useTheme } from '../context/ThemeContext';
 
 interface MermaidDiagramProps {
@@ -18,6 +17,7 @@ export function MermaidDiagram({ chart }: MermaidDiagramProps) {
 
     async function renderChart() {
       try {
+        const { default: mermaid } = await import('mermaid');
         mermaid.initialize({
           startOnLoad: false,
           theme: mode === 'dark' ? 'dark' : 'default',
@@ -47,6 +47,14 @@ export function MermaidDiagram({ chart }: MermaidDiagramProps) {
       <pre className="overflow-x-auto rounded-xl border border-border bg-[var(--code-bg)] p-4 font-mono text-xs text-text">
         <code>{chart}</code>
       </pre>
+    );
+  }
+
+  if (!svg) {
+    return (
+      <div className="rounded-xl border border-border bg-[var(--code-bg)] p-4 text-xs text-muted">
+        Loading architecture diagram…
+      </div>
     );
   }
 

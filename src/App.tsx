@@ -33,7 +33,7 @@ export default function App() {
 
           <Navbar />
 
-          <main id="main-content" className="relative z-10">
+          <main id="main-content" tabIndex={-1} className="relative z-10 outline-none">
             <HeroSection />
             <ProjectsSection />
             <AboutSection />

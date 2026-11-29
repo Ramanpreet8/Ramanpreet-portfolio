@@ -1,4 +1,4 @@
-import { useEffect } from 'react';
+import { useEffect, useRef } from 'react';
 import { ArrowUpRight, X } from 'lucide-react';
 import type { CertificationItem } from '../types/portfolio';
 
@@ -8,13 +8,21 @@ interface CertModalProps {
 }
 
 export function CertModal({ certification, onClose }: CertModalProps) {
+  const closeBtnRef = useRef<HTMLButtonElement>(null);
+
   useEffect(() => {
     if (!certification) return;
+    const prevFocus = document.activeElement as HTMLElement | null;
+    closeBtnRef.current?.focus();
+
     const onKeyDown = (e: KeyboardEvent) => {
       if (e.key === 'Escape') onClose();
     };
     window.addEventListener('keydown', onKeyDown);
-    return () => window.removeEventListener('keydown', onKeyDown);
+    return () => {
+      window.removeEventListener('keydown', onKeyDown);
+      prevFocus?.focus?.();
+    };
   }, [certification, onClose]);
 
   if (!certification) return null;
@@ -54,6 +62,7 @@ export function CertModal({ certification, onClose }: CertModalProps) {
               <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
             </a>
             <button
+              ref={closeBtnRef}
               type="button"
               onClick={onClose}
               aria-label="Close certificate preview"
