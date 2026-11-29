@@ -20,10 +20,10 @@ export function Navbar() {
         <div className="flex h-16 items-center justify-between">
           <a
             href="#home"
-            className="text-lg font-extrabold tracking-tight text-text transition hover:opacity-90"
+            aria-label={profile.name}
+            className="text-xl font-extrabold tracking-tight text-text transition hover:opacity-90"
           >
             {profile.logoText}
-            <span className="text-accent">.</span>
           </a>
 
           <button

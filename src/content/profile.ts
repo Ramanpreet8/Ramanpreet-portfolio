@@ -2,7 +2,7 @@ import type { ProfileData } from '../types/portfolio';
 
 export const profile: ProfileData = {
   name: 'Ramanpreet Singh',
-  logoText: 'Ramanpreet',
+  logoText: 'RS',
   title: 'Full-Stack Software Engineer',
   statusPill: 'Seeking Spring / Summer 2027 SWE Internships · NYC',
   eyebrow: 'Full-Stack Software Engineer | React, TypeScript, Node.js & PostgreSQL',
