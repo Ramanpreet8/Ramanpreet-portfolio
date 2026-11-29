@@ -1,6 +1,7 @@
-import { useId, useState } from 'react';
+import { useId } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { ArrowUpRight, ChevronDown, Code2, FlaskConical } from 'lucide-react';
+import { usePortfolioActions } from '../context/PortfolioActionsContext';
 import type { ProjectItem } from '../types/portfolio';
 import { MermaidDiagram } from './MermaidDiagram';
 
@@ -9,11 +10,15 @@ interface ProjectCardProps {
 }
 
 export function ProjectCard({ project }: ProjectCardProps) {
-  const [expanded, setExpanded] = useState(false);
+  const { expandedProjectId, toggleProjectExpanded } = usePortfolioActions();
+  const expanded = expandedProjectId === project.id;
   const contentId = useId();
 
   return (
-    <article className="flex min-w-0 flex-col rounded-2xl border border-border bg-surface p-6 shadow-sm transition hover:border-accent/50">
+    <article
+      id={`project-${project.id}`}
+      className="flex min-w-0 flex-col rounded-2xl border border-border bg-surface p-6 shadow-sm transition hover:border-accent/50"
+    >
       <div className="mb-3 flex items-center justify-between gap-2">
         <span className="inline-flex items-center rounded-full bg-accent-soft px-3 py-1 text-xs font-semibold text-accent">
           {project.badge}
@@ -80,7 +85,7 @@ export function ProjectCard({ project }: ProjectCardProps) {
       <div className="mt-6 border-t border-border pt-4">
         <button
           type="button"
-          onClick={() => setExpanded((prev) => !prev)}
+          onClick={() => toggleProjectExpanded(project.id)}
           aria-expanded={expanded}
           aria-controls={contentId}
           className="flex w-full items-center justify-between rounded-xl bg-surface-elevated px-4 py-2.5 text-left text-sm font-semibold text-text transition hover:bg-accent-soft hover:text-accent"

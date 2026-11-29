@@ -8,7 +8,9 @@ import { ProjectsSection } from './components/ProjectsSection';
 import { SkillsSection } from './components/SkillsSection';
 import { ThemeFloatingControl } from './components/ThemeFloatingControl';
 import { UpdatesSection } from './components/UpdatesSection';
+import { ChatWidget } from './components/assistant/ChatWidget';
 import { StaticGradientFallback } from './components/three/StaticGradientFallback';
+import { PortfolioActionsProvider } from './context/PortfolioActionsContext';
 import { ThemeProvider } from './context/ThemeContext';
 import { profile } from './content/profile';
 
@@ -19,34 +21,37 @@ export default function App() {
 
   return (
     <ThemeProvider>
-      <MotionConfig reducedMotion="user">
-        <a href="#main-content" className="skip-link">
-          Skip to content
-        </a>
+      <PortfolioActionsProvider>
+        <MotionConfig reducedMotion="user">
+          <a href="#main-content" className="skip-link">
+            Skip to content
+          </a>
 
-        <Suspense fallback={<StaticGradientFallback />}>
-          <LazyHeroCanvas />
-        </Suspense>
+          <Suspense fallback={<StaticGradientFallback />}>
+            <LazyHeroCanvas />
+          </Suspense>
 
-        <Navbar />
+          <Navbar />
 
-        <main id="main-content" className="relative z-10">
-          <HeroSection />
-          <ProjectsSection />
-          <AboutSection />
-          <UpdatesSection />
-          <SkillsSection />
-          <ContactSection />
-        </main>
+          <main id="main-content" className="relative z-10">
+            <HeroSection />
+            <ProjectsSection />
+            <AboutSection />
+            <UpdatesSection />
+            <SkillsSection />
+            <ContactSection />
+          </main>
 
-        <footer className="relative z-10 border-t border-border bg-bg pb-20 pt-8 sm:pb-10">
-          <div className="mx-auto max-w-6xl px-4 text-sm text-muted sm:px-6">
-            © {year} {profile.name} · {profile.footerLocation}
-          </div>
-        </footer>
+          <footer className="relative z-10 border-t border-border bg-bg pb-24 pt-8">
+            <div className="mx-auto max-w-6xl px-4 text-sm text-muted sm:px-6">
+              © {year} {profile.name} · {profile.footerLocation}
+            </div>
+          </footer>
 
-        <ThemeFloatingControl />
-      </MotionConfig>
+          <ChatWidget />
+          <ThemeFloatingControl />
+        </MotionConfig>
+      </PortfolioActionsProvider>
     </ThemeProvider>
   );
 }

@@ -9,6 +9,7 @@ interface MorphingSceneProps {
   accentColor: string;
   secondaryColor: string;
   mode: 'light' | 'dark';
+  targetSceneOverride: number | null;
   onActiveSceneChange?: (sceneIndex: number) => void;
 }
 
@@ -22,6 +23,7 @@ export function MorphingScene({
   accentColor,
   secondaryColor,
   mode,
+  targetSceneOverride,
   onActiveSceneChange,
 }: MorphingSceneProps) {
   const groupRef = useRef<THREE.Group>(null);
@@ -101,10 +103,12 @@ export function MorphingScene({
     const clampedDelta = Math.min(delta, 0.05);
     const dampFactor = reducedMotion ? 1 : 1 - Math.exp(-7 * clampedDelta);
 
-    scrollCurrentRef.current +=
-      (scrollTargetRef.current - scrollCurrentRef.current) * dampFactor;
-
     const sceneSpan = layouts.length - 1; // 4 transitions across 5 scenes
+    const targetNormalized =
+      targetSceneOverride !== null ? targetSceneOverride / sceneSpan : scrollTargetRef.current;
+
+    scrollCurrentRef.current += (targetNormalized - scrollCurrentRef.current) * dampFactor;
+
     const scaled = scrollCurrentRef.current * sceneSpan;
     const indexA = Math.min(sceneSpan, Math.max(0, Math.floor(scaled)));
     const indexB = Math.min(sceneSpan, indexA + 1);

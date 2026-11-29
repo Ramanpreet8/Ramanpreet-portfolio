@@ -1,0 +1,7 @@
+name = "ramanpreet-portfolio-ai-proxy"
+main = "src/index.ts"
+compatibility_date = "2025-01-01"
+
+[vars]
+ALLOWED_ORIGIN = "https://ramanpreet8.github.io"
+GEMINI_MODEL = "gemini-2.5-flash"
