@@ -13,16 +13,20 @@ export function HeroSection() {
           <span>{profile.statusPill}</span>
         </div>
 
-        <p className="mb-3 text-xs font-semibold uppercase tracking-widest text-accent sm:text-sm">
+        <h1 className="text-4xl font-extrabold tracking-tight text-text sm:text-6xl lg:text-7xl">
+          {profile.name}
+        </h1>
+
+        <p className="mt-4 text-xs font-semibold uppercase tracking-widest text-accent sm:text-sm">
           {profile.eyebrow}
         </p>
 
-        <h1 className="max-w-4xl text-3xl font-extrabold tracking-tight text-text sm:text-5xl lg:text-6xl">
+        <p className="mt-3 max-w-4xl text-2xl font-bold tracking-tight text-text/95 sm:text-3xl lg:text-4xl">
           {profile.headlinePrefix}
           <em className="not-italic text-accent">{profile.headlineEmphasis}</em>
-        </h1>
+        </p>
 
-        <p className="mt-5 max-w-2xl text-base leading-relaxed text-muted sm:text-lg">
+        <p className="mt-4 max-w-2xl text-base leading-relaxed text-muted sm:text-lg">
           {profile.lead}
         </p>
 
