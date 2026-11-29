@@ -6,6 +6,7 @@ import { createAllSceneLayouts } from './sceneLayouts';
 interface MorphingSceneProps {
   particleCount: number;
   reducedMotion: boolean;
+  isMobile: boolean;
   accentColor: string;
   secondaryColor: string;
   mode: 'light' | 'dark';
@@ -20,6 +21,7 @@ function smoothstep(t: number): number {
 export function MorphingScene({
   particleCount,
   reducedMotion,
+  isMobile,
   accentColor,
   secondaryColor,
   mode,
@@ -170,15 +172,15 @@ export function MorphingScene({
   });
 
   return (
-    <group ref={groupRef} position={[0.6, 0, 0]}>
+    <group ref={groupRef} position={isMobile ? [0, 0.25, 0] : [0.6, 0, 0]}>
       <points geometry={pointsGeo}>
         <pointsMaterial
           ref={pointsMatRef}
           color={accentColor}
-          size={mode === 'dark' ? 0.085 : 0.095}
+          size={isMobile ? 0.135 : mode === 'dark' ? 0.085 : 0.095}
           sizeAttenuation
           transparent
-          opacity={mode === 'dark' ? 0.85 : 0.7}
+          opacity={isMobile ? 0.92 : mode === 'dark' ? 0.85 : 0.72}
           depthWrite={false}
         />
       </points>
@@ -188,7 +190,7 @@ export function MorphingScene({
           ref={linesMatRef}
           color={secondaryColor}
           transparent
-          opacity={mode === 'dark' ? 0.28 : 0.24}
+          opacity={isMobile ? 0.38 : mode === 'dark' ? 0.28 : 0.24}
           depthWrite={false}
         />
       </lineSegments>

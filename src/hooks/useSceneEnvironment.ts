@@ -92,7 +92,7 @@ export function useSceneEnvironment(): SceneEnvironment {
     reducedMotion,
     isMobileOrLowPower,
     hasWebGL,
-    particleCount: isMobileOrLowPower ? 180 : 380,
+    particleCount: isMobileOrLowPower ? 220 : 380,
     colors,
   };
 }

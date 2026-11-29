@@ -48,7 +48,7 @@ export default function HeroCanvas() {
       >
         <Canvas
           dpr={env.isMobileOrLowPower ? [1, 1.25] : [1, 1.5]}
-          camera={{ position: [0, 0, 6.8], fov: 48 }}
+          camera={{ position: [0, 0, env.isMobileOrLowPower ? 8.4 : 6.8], fov: 48 }}
           gl={{
             antialias: !env.isMobileOrLowPower,
             alpha: true,
@@ -58,6 +58,7 @@ export default function HeroCanvas() {
           <MorphingScene
             particleCount={env.particleCount}
             reducedMotion={env.reducedMotion}
+            isMobile={env.isMobileOrLowPower}
             accentColor={env.colors.accent}
             secondaryColor={env.colors.accentHover}
             mode={mode}
@@ -72,8 +73,12 @@ export default function HeroCanvas() {
           style={{
             background:
               mode === 'dark'
-                ? 'radial-gradient(circle at 30% 40%, rgba(11, 13, 16, 0.72) 0%, rgba(11, 13, 16, 0.35) 70%)'
-                : 'radial-gradient(circle at 30% 40%, rgba(248, 250, 252, 0.78) 0%, rgba(248, 250, 252, 0.42) 70%)',
+                ? env.isMobileOrLowPower
+                  ? 'radial-gradient(circle at 50% 40%, rgba(11, 13, 16, 0.5) 0%, rgba(11, 13, 16, 0.2) 75%)'
+                  : 'radial-gradient(circle at 30% 40%, rgba(11, 13, 16, 0.72) 0%, rgba(11, 13, 16, 0.35) 70%)'
+                : env.isMobileOrLowPower
+                  ? 'radial-gradient(circle at 50% 40%, rgba(244, 246, 249, 0.55) 0%, rgba(244, 246, 249, 0.22) 75%)'
+                  : 'radial-gradient(circle at 30% 40%, rgba(244, 246, 249, 0.76) 0%, rgba(244, 246, 249, 0.4) 70%)',
           }}
         />
       </div>
