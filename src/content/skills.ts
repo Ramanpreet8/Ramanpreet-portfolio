@@ -3,21 +3,35 @@ import type { SkillCategory } from '../types/portfolio';
 export const skillCategories: SkillCategory[] = [
   {
     title: 'Languages',
-    items: ['Python 3', 'JavaScript (ES6+)', 'TypeScript', 'Java', 'SQL', 'HTML5', 'CSS3'],
+    items: ['Python 3', 'JavaScript', 'TypeScript', 'Java', 'SQL', 'HTML5', 'CSS3'],
   },
   {
-    title: 'Frameworks & Libraries',
+    title: 'Frontend',
+    items: ['React', 'Ionic', 'Recharts', 'Responsive Design', 'Semantic HTML', 'Flexbox'],
+  },
+  {
+    title: 'Backend & Databases',
+    items: ['Express.js', 'REST APIs', 'Prisma ORM', 'PostgreSQL', 'MySQL'],
+  },
+  {
+    title: 'Data Analysis & Visualization',
     items: [
-      'React',
-      'Ionic',
-      'Node.js',
-      'Express.js',
-      'Socket.IO',
-      'Prisma ORM',
-      'Recharts',
       'Pandas',
+      'NumPy',
+      'SciPy',
+      'Matplotlib',
       'Seaborn',
       'Plotly',
+      'Jupyter Notebook / JupyterLab',
+    ],
+  },
+  {
+    title: 'Core CS & Collaboration',
+    items: [
+      'Data Structures & Algorithms',
+      'OOP',
+      'Debugging & Refactoring',
+      'Open-Source Workflows',
     ],
   },
   {
@@ -26,11 +40,10 @@ export const skillCategories: SkillCategory[] = [
       'Git',
       'GitHub',
       'GitHub Actions (CI/CD)',
-      'PostgreSQL',
-      'MySQL',
+      'VS Code',
       'Linux',
-      'Windows System Administration',
-      'JupyterLab',
+      'Windows',
+      'macOS System Administration',
     ],
   },
 ];

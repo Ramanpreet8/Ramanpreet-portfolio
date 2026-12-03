@@ -39,8 +39,8 @@ export const profile: ProfileData = {
     eyebrow: 'About Me',
     heading: 'Turning ideas into functional software',
     paragraphs: [
-      'I am a Computer Systems Technology student at CUNY City Tech focused on software engineering, full-stack development, and backend systems. Through academic coursework, independent projects, and collaborative hackathons, I build reliable applications using React, TypeScript, Node.js, Express, PostgreSQL, Prisma, and Python.',
-      'I am a fellow in the NYC Tech Talent Pipeline (Cohort 3) and an undergraduate researcher evaluating quantum computing architectures in the Emerging Scholars Program (ESP).',
+      'I am a Computer Systems Technology student at CUNY City Tech (3.73 GPA, expected 06/2028) focused on full-stack development, backend systems, and data-driven software using React, TypeScript, Node.js, Express, PostgreSQL, Prisma, and Python.',
+      'I completed the NYC Tech Talent Pipeline Residency (06/2026) and conducted undergraduate research in the Emerging Scholars Program (ESP, 10/2026 – 12/2026) under Prof. Marcos Pinto, evaluating 14 quantum computing claims and presenting systems-level findings at the December 2026 CUNY ESP Symposium.',
     ],
     whyThisMajorHeading: 'Why this major',
     whyThisMajorText:
@@ -59,12 +59,12 @@ export const profile: ProfileData = {
     degree: {
       label: 'Degree',
       value: 'B.Tech in Computer Systems Technology',
-      sub: 'Expected Spring 2028',
+      sub: 'Expected 06/2028',
     },
     fellowships: {
       label: 'Fellowships & Programs',
-      value: 'NYC Tech Talent Pipeline (Cohort 3)',
-      sub: 'Emerging Scholars Program (Quantum Research)',
+      value: 'NYC Tech Talent Pipeline Residency (06/2026)',
+      sub: 'Emerging Scholars Program — Quantum Research (10/2026 – 12/2026)',
     },
   },
   contact: {

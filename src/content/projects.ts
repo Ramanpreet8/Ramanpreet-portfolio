@@ -81,13 +81,13 @@ export const projects: ProjectItem[] = [
     id: 'nutribloom',
     badge: 'Full-Stack',
     title: 'NutriBloom — Full-Stack Nutrition Tracking Platform',
-    titleHref: 'https://nutribloom8.netlify.app/login',
+    titleHref: 'https://ramanpreet8.github.io/NutriBloom/',
     description:
-      'A full-stack nutrition tracking platform pairing personalized calorie calculations and USDA FoodData Central records with interactive Recharts telemetry dashboards and JWT authentication.',
-    role: 'Backend & database lead for original 5-person prototype; sole developer for extended platform, USDA API integration, Recharts dashboards, and 12-test suite.',
-    tags: ['React 19', 'Ionic', 'Express', 'PostgreSQL', 'Prisma', 'Recharts', 'Jest', 'CI/CD'],
-    githubUrl: 'https://github.com/Ramanpreet8/NutriBloom.git',
-    liveDemoUrl: 'https://nutribloom8.netlify.app/login',
+      'A full-stack nutrition tracking app where users set personalized calorie targets, log multi-item meals, and view historical intake trends.',
+    role: 'Led backend and database design for a five-person prototype, then independently added personalized calorie calculations, USDA FoodData Central food search, and historical nutrition charts.',
+    tags: ['React 19', 'Ionic', 'Express', 'PostgreSQL', 'Prisma', 'Recharts', 'Jest', 'Passport.js'],
+    githubUrl: 'https://github.com/Ramanpreet8/NutriBloom',
+    liveDemoUrl: 'https://ramanpreet8.github.io/NutriBloom/',
     media: {
       src: 'assets/nutribloom-dashboard.png',
       alt: 'NutriBloom Live Telemetry Dashboard',
@@ -106,7 +106,7 @@ export const projects: ProjectItem[] = [
         'Hard Bug: Multi-item meal logging initially dropped subsequent items due to a premature loop return, and UUID route parameters crashed on Number() conversion. Solved by collecting all created records via Prisma atomic nested writes before responding, fixing UUID string routing, and verifying with 12 Jest/Supertest integration tests. Tradeoff: Live queries to USDA FoodData Central faced upstream DEMO_KEY rate limits; solved by normalizing macro responses in an Express proxy with curated static fallbacks.',
       ],
       result:
-        'Deployed full-stack application on Netlify and Render with 12 integration tests covering the meal-logging API, and instant 1-click demo logins.',
+        'Fixed partial meal-logging failures with atomic Prisma transactions (verified by 12 Jest and Supertest integration tests), secured accounts with Passport.js JWT authentication and rate limiting, and deployed to GitHub Pages and Render with a write-protected demo account.',
       whatIdDoDifferently:
         'Integrate mobile camera barcode scanning for instant grocery logging, and precompute weekly telemetry summaries in PostgreSQL materialized views to optimize long-term query performance.',
     },
@@ -200,9 +200,9 @@ Tests:       12 passed, 12 total`,
     badge: 'Data Analysis',
     title: 'Air Pollution & Public Health Data Analysis',
     description:
-      'An environmental data analysis pipeline investigating whether fine particulate air pollution (PM2.5) directly correlates with pediatric asthma emergency room visits across New York City neighborhoods.',
-    role: 'Sole Data Analyst & Visualization Engineer — extracted, cleaned, and reconciled municipal datasets using Python, Pandas, NumPy, SciPy, Seaborn, and Plotly in JupyterLab.',
-    tags: ['Python', 'Pandas', 'NumPy', 'SciPy', 'Seaborn', 'Plotly', 'JupyterLab'],
+      'A data analysis project comparing NYC air quality levels against hospital records to examine how pollution levels relate to asthma ER visits.',
+    role: 'Sole Data Analyst & Visualization Engineer — combined municipal air-quality and hospital datasets using Python, Pandas, NumPy, SciPy, Seaborn, Matplotlib, and Plotly in JupyterLab.',
+    tags: ['Python', 'Pandas', 'NumPy', 'SciPy', 'Seaborn', 'Matplotlib', 'Plotly', 'JupyterLab'],
     githubUrl: 'https://github.com/Ramanpreet8/AirPollution',
     media: {
       src: 'assets/air-pollution-chart.png',
@@ -223,7 +223,7 @@ Tests:       12 passed, 12 total`,
         'Analytical trap: A 5-borough correlation looked strong (r = 0.78) but wasn\'t significant (p = 0.12). Moving to 42 neighborhoods across matched time periods gave a weaker, more honest result (r = 0.28, p < 0.001). I also documented that "visits due to PM2.5" are Health Department estimates partly calculated from PM2.5 itself, so some correlation is built in.',
       ],
       result:
-        'Delivered three reproducible notebooks analyzing 19,827 air-quality and 48 health records across 42 neighborhoods (n = 168). Verified key findings: Bronx pediatric asthma ED rates were 3.8× Staten Island\'s, and PM2.5 levels dropped ~40% between 2009 and 2024.',
+        'Uncovered a 3.8× higher pediatric asthma ER rate in the Bronx than Staten Island (212.5 vs. 55.3 per 100k), found a statistically significant correlation between PM2.5 and asthma visits (r = 0.28, p < 0.001) across 42 neighborhoods (n = 168), and fixed a grouping bug that inflated asthma counts ~2×.',
       whatIdDoDifferently:
         'Repeat the analysis with total observed asthma ED visits (not derived from PM2.5), and add Census income and housing data in a multivariable regression to separate pollution from socioeconomic factors.',
     },
